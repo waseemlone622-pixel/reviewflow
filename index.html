@@ -21,4 +21,596 @@
     a { text-decoration: none; color: inherit; }
 
     /* SHARED UI */
-    .container { max-width: 
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .center-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .card {
+      background: var(--card);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-outline { background: #f1f5f9; color: var(--text); }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-sm { width: auto; padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+      background: #fff;
+    }
+    input:focus, textarea:focus { border-color: var(--brand); }
+    .label { font-size: 12px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    /* SAAS LANDING PAGE */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; color: var(--text); }
+    .logo span { color: var(--brand); }
+    .hero { text-align: center; padding: 64px 20px 48px; }
+    .hero h1 { font-size: 36px; font-weight: 800; line-height: 1.15; letter-spacing: -0.8px; margin-bottom: 16px; }
+    .hero p { font-size: 17px; color: var(--muted); max-width: 600px; margin: 0 auto 28px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .hero-btns .btn { width: auto; min-width: 190px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin: 40px 0; }
+    .feature-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feature-box h3 { font-size: 17px; margin-bottom: 8px; }
+    .feature-box p { font-size: 14px; color: var(--muted); }
+
+    .pricing-wrap { max-width: 440px; margin: 48px auto; background: #fff; border: 2px solid var(--brand); border-radius: 20px; padding: 28px; text-align: center; box-shadow: 0 12px 32px rgba(37, 99, 235, 0.08); }
+    .price { font-size: 42px; font-weight: 800; margin: 10px 0; }
+    .price span { font-size: 16px; font-weight: 500; color: var(--muted); }
+    .checklist { text-align: left; list-style: none; margin: 20px 0 24px; }
+    .checklist li { padding: 7px 0; font-size: 14px; border-bottom: 1px solid #f1f5f9; }
+    .checklist li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+    /* FEEDBACK FLOW */
+    .stars { display: flex; justify-content: center; gap: 10px; margin: 18px 0; }
+    .star { font-size: 42px; cursor: pointer; color: #cbd5e1; transition: transform 0.15s ease, color 0.15s ease; user-select: none; }
+    .star.active { color: #f59e0b; transform: scale(1.1); }
+    .section { display: none; text-align: left; margin-top: 16px; animation: fadeIn 0.25s ease; }
+    .section.show { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .tag.selected { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+    /* DASHBOARD */
+    .dash-wrap { max-width: 820px; margin: 0 auto; padding: 24px 16px 60px; }
+    .dash-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .stat-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--brand); }
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .panel h3 { font-size: 16px; margin-bottom: 12px; }
+    .inbox-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; background: #f8fafc; }
+    .inbox-item.resolved { opacity: 0.55; }
+    .qr-card { text-align: center; padding: 24px; border: 2px dashed var(--border); border-radius: 16px; background: #fff; }
+    .qr-card img { width: 180px; height: 180px; margin: 12px auto; display: block; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printableQrArea, #printableQrArea * { visibility: visible; }
+      #printableQrArea { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. SAAS HOMEPAGE ==================== -->
+  <div id="viewLanding" style="display:none;">
+    <nav>
+      <div class="container nav-inner">
+        <div class="logo">Review<span>Flow</span></div>
+        <a href="?demo=1" class="btn btn-sm">Try Live Demo</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="hero">
+        <div class="badge">★ Built for Local Service Businesses</div>
+        <h1>Get More 5-Star Google Reviews.<br/>Catch Bad Ones Privately.</h1>
+        <p>Turn happy customers into 5-star Google reviews in 20 seconds — and route unhappy feedback straight to your manager before it hits Google.</p>
+        <div class="hero-btns">
+          <a href="?demo=1" class="btn">Try Customer Demo</a>
+          <a href="?dashboard=1&biz=Mike's%20Plumbing" class="btn btn-outline">Preview Client Dashboard</a>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="feature-box">
+          <h3>⚡ One-Tap Review Helper</h3>
+          <p>4 & 5-star customers tap quick tags ("Fast Service", "Fair Price") to auto-write and copy their review straight to Google.</p>
+        </div>
+        <div class="feature-box">
+          <h3>🛡️ Private Manager Alerts</h3>
+          <p>1–3 star customers see a private resolution form that emails your manager instantly instead of posting a public 1-star review.</p>
+        </div>
+        <div class="feature-box">
+          <h3>📲 1-Tap SMS & QR Kit</h3>
+          <p>Send review links via WhatsApp/SMS in 5 seconds from your dashboard, plus download a printable counter QR card.</p>
+        </div>
+      </div>
+
+      <div class="pricing-wrap">
+        <div class="badge">All-In-One Growth Plan</div>
+        <h2>ReviewFlow Pro</h2>
+        <div class="price">$99<span>/month</span></div>
+        <p class="muted">Everything done for you. Cancel anytime.</p>
+        <ul class="checklist">
+          <li>Custom Branded Feedback & Review Page</li>
+          <li>One-Tap Review Writer + Private Alert Routing</li>
+          <li>PIN-Protected Client Dashboard & Private Inbox</li>
+          <li>Staff 1-Tap WhatsApp & SMS Review Sender</li>
+          <li>Printable Counter & Invoice QR Code Kit</li>
+          <li>Monthly Google Business Profile Replies & Updates</li>
+        </ul>
+        <a href="#contactDemo" class="btn">Get Your Free Custom Demo</a>
+      </div>
+
+      <div id="contactDemo" class="card" style="margin: 0 auto 60px; max-width: 500px;">
+        <h2 style="font-size:20px; margin-bottom:6px;">Request a Free Demo for Your Business</h2>
+        <p class="muted" style="margin-bottom:16px;">We'll build a live ReviewFlow page with your business name and send it over within 24 hours.</p>
+        <form id="leadForm">
+          <input type="text" id="leadBiz" placeholder="Your Business Name" required />
+          <input type="email" id="leadEmail" placeholder="Your Email Address" required />
+          <input type="text" id="leadCity" placeholder="City / Service Area" required />
+          <button type="submit" class="btn">Send My Free Demo</button>
+        </form>
+        <p id="leadMsg" style="display:none; color:var(--green); font-weight:600; margin-top:12px; text-align:center;">✓ Request received! We'll send your custom demo shortly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. CLIENT FEEDBACK PAGE ==================== -->
+  <div id="viewFeedback" class="center-wrap" style="display:none;">
+    <div class="card" style="text-align:center;">
+      <div class="badge">✓ Verified Business · Takes 20 sec</div>
+      <h1 id="bizTitle" style="font-size:22px; margin-bottom:6px;">Mike's Plumbing</h1>
+      <p class="muted">How was your experience with our team today?</p>
+
+      <div class="stars" id="starContainer">
+        <span class="star" data-val="1">★</span>
+        <span class="star" data-val="2">★</span>
+        <span class="star" data-val="3">★</span>
+        <span class="star" data-val="4">★</span>
+        <span class="star" data-val="5">★</span>
+      </div>
+
+      <!-- 4-5 STAR FLOW -->
+      <div class="section" id="positiveFlow">
+        <p style="font-size:14px; font-weight:600; margin-bottom:4px;">Awesome! What stood out most?</p>
+        <p style="font-size:12px; color:var(--muted);">Tap tags to auto-write your review:</p>
+        <div class="tags">
+          <div class="tag">Fast Service</div>
+          <div class="tag">Fair Price</div>
+          <div class="tag">Professional Team</div>
+          <div class="tag">On Time</div>
+          <div class="tag">Friendly Staff</div>
+        </div>
+        <textarea id="reviewText" rows="3"></textarea>
+        <button class="btn" id="copyGoogleBtn">Copy & Open Google Review</button>
+      </div>
+
+      <!-- 1-3 STAR FLOW -->
+      <div class="section" id="negativeFlow">
+        <p style="font-size:14px; font-weight:600; margin-bottom:4px;">We're sorry we didn't hit the mark.</p>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Tell our manager directly so we can fix this today.</p>
+        <form id="privateForm">
+          <input type="text" id="custName" placeholder="Your Name" required />
+          <input type="text" id="custContact" placeholder="Phone or Email" required />
+          <textarea id="custMsg" rows="3" placeholder="What went wrong?" required></textarea>
+          <button type="submit" class="btn" id="submitAlertBtn">Send Directly to Manager</button>
+        </form>
+      </div>
+
+      <!-- THANK YOU -->
+      <div class="section" id="thankYouFlow" style="text-align:center; padding:12px 0;">
+        <div style="font-size:42px; margin-bottom:10px;">✅</div>
+        <h2 style="font-size:18px; margin-bottom:6px;">Feedback Received</h2>
+        <p class="muted">Thank you for letting us know. Our manager has been notified and will reach out shortly.</p>
+      </div>
+
+      <p style="margin-top:18px; font-size:12px; color:#94a3b8;">Powered by ReviewFlow</p>
+    </div>
+  </div>
+
+  <!-- ==================== 3. CLIENT DASHBOARD ==================== -->
+  <div id="viewDashboard" style="display:none;">
+    <!-- PIN GATE -->
+    <div id="pinGate" class="center-wrap">
+      <div class="card" style="text-align:center;">
+        <div class="badge">🔒 Client Portal</div>
+        <h2 id="pinBizName" style="margin-bottom:6px;">Client Dashboard</h2>
+        <p class="muted" style="margin-bottom:16px;">Enter your 4-digit PIN (Demo PIN: 1234)</p>
+        <input type="password" id="pinInput" placeholder="Enter PIN" style="text-align:center; font-size:20px; letter-spacing:6px;" />
+        <button class="btn" id="pinBtn">Unlock Dashboard</button>
+        <p id="pinErr" style="color:var(--red); font-size:13px; margin-top:10px; display:none;">Incorrect PIN. Try again.</p>
+      </div>
+    </div>
+
+    <!-- DASHBOARD CONTENT -->
+    <div id="dashMain" class="dash-wrap" style="display:none;">
+      <div class="dash-header">
+        <div>
+          <div class="badge" style="margin-bottom:6px;">ReviewFlow Pro Dashboard</div>
+          <h1 id="dashBizTitle" style="font-size:24px;">Mike's Plumbing</h1>
+        </div>
+        <a id="dashOpenLive" href="#" target="_blank" class="btn btn-outline btn-sm">Open Live Page ↗</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="muted">Total Visits</div>
+          <div class="stat-num" id="statVisits">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="muted">5-Star Redirects</div>
+          <div class="stat-num" id="statPos" style="color:var(--green);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="muted">Bad Reviews Caught</div>
+          <div class="stat-num" id="statNeg" style="color:var(--red);">0</div>
+        </div>
+      </div>
+
+      <!-- 1-TAP SMS / WHATSAPP SENDER -->
+      <div class="panel">
+        <h3>📲 Staff 1-Tap Review Sender</h3>
+        <p class="muted" style="margin-bottom:12px;">Enter customer details to send your feedback link instantly via WhatsApp or SMS.</p>
+        <input type="text" id="sendCustName" placeholder="Customer Name (e.g. John)" />
+        <input type="tel" id="sendCustPhone" placeholder="Phone Number (with country code, e.g. 15125550199)" />
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-green" style="flex:1;" id="btnSendWA">Send via WhatsApp</button>
+          <button class="btn" style="flex:1;" id="btnSendSMS">Send via SMS</button>
+        </div>
+      </div>
+
+      <!-- PRIVATE INBOX -->
+      <div class="panel">
+        <h3>🛡️ Private Manager Inbox (1–3 Star Alerts)</h3>
+        <div id="inboxList"><p class="muted">No private alerts yet.</p></div>
+      </div>
+
+      <!-- PRINTABLE QR CARD -->
+      <div class="panel">
+        <h3>🖨️ Printable Counter QR Card</h3>
+        <div id="printableQrArea" class="qr-card">
+          <h2 id="qrCardBiz" style="font-size:22px; margin-bottom:4px;">Mike's Plumbing</h2>
+          <p class="muted">Loved our service? Scan to leave a quick 20-second review!</p>
+          <img id="dashQrImg" alt="QR Code" />
+          <p style="font-size:12px; color:var(--muted);">Point your phone camera at the code above</p>
+        </div>
+        <button class="btn btn-outline" style="margin-top:12px;" onclick="window.print()">Print / Save Counter Card (PDF)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. AGENCY ADMIN BUILDER (?admin=1) ==================== -->
+  <div id="viewAdmin" class="center-wrap" style="display:none;">
+    <div class="card">
+      <div class="badge">⚙️ Agency Builder</div>
+      <h1 style="font-size:20px; margin-bottom:4px;">ReviewFlow Client Generator</h1>
+      <p class="muted" style="margin-bottom:16px;">Client ki details daalo aur 5 second mein Feedback Link, Dashboard Link aur QR banao.</p>
+
+      <label class="label">Business Name</label>
+      <input type="text" id="inBiz" placeholder="e.g. Apex HVAC Austin" />
+
+      <label class="label">Brand Color (Hex without #)</label>
+      <input type="text" id="inColor" value="2563eb" placeholder="e.g. 2563eb" />
+
+      <label class="label">Google Review Link</label>
+      <input type="text" id="inGoogle" placeholder="https://g.page/r/..." />
+
+      <label class="label">Web3Forms Access Key (Optional — for live email alerts)</label>
+      <input type="text" id="inKey" placeholder="Paste free key from web3forms.com" />
+
+      <label class="label">Client Dashboard PIN</label>
+      <input type="text" id="inPin" value="1234" placeholder="e.g. 1234" />
+
+      <button class="btn" id="genBtn">Generate Client Kit</button>
+
+      <div id="genResult" style="display:none; margin-top:16px;">
+        <label class="label">1. Customer Feedback Link</label>
+        <input type="text" id="outUrl" readonly />
+        <button class="btn btn-outline btn-sm" style="width:100%; margin-bottom:12px;" id="copyFeedBtn">Copy Feedback Link</button>
+
+        <label class="label">2. Client Dashboard Link</label>
+        <input type="text" id="outDashUrl" readonly />
+        <button class="btn btn-outline btn-sm" style="width:100%; margin-bottom:12px;" id="copyDashBtn">Copy Dashboard Link</button>
+
+        <div class="qr-card" style="padding:14px;">
+          <p style="font-size:13px; font-weight:600;" id="adminQrTitle">Scan to Review</p>
+          <img id="adminQrImg" alt="QR Code" style="width:160px; height:160px;" />
+          <p style="font-size:11px; color:var(--muted);">Long-press QR image to save</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const isAdmin = params.get("admin") === "1";
+    const isDashboard = params.get("dashboard") === "1";
+    const isDemo = params.get("demo") === "1";
+    const bizParam = params.get("biz");
+
+    const base = window.location.origin + window.location.pathname;
+    const biz = bizParam || "Mike's Plumbing";
+    const color = params.get("color");
+    const googleUrl = params.get("google") || "https://www.google.com/maps";
+    const web3Key = params.get("key") || "";
+    const pinCode = params.get("pin") || "1234";
+
+    if (color) document.documentElement.style.setProperty("--brand", "#" + color.replace("#", ""));
+
+    // Storage helpers per business
+    const storeKey = "rf_data_" + biz.toLowerCase().replace(/[^a-z0-9]/g, "_");
+    function getData() {
+      try {
+        return JSON.parse(localStorage.getItem(storeKey)) || { visits: 0, pos: 0, neg: 0, inbox: [] };
+      } catch { return { visits: 0, pos: 0, neg: 0, inbox: [] }; }
+    }
+    function saveData(d) { localStorage.setItem(storeKey, JSON.stringify(d)); }
+
+    // ROUTING
+    if (isAdmin) {
+      document.getElementById("viewAdmin").style.display = "flex";
+      document.getElementById("genBtn").addEventListener("click", () => {
+        const b = document.getElementById("inBiz").value.trim() || "Demo Business";
+        const c = document.getElementById("inColor").value.replace("#", "").trim() || "2563eb";
+        const g = document.getElementById("inGoogle").value.trim() || "https://www.google.com/maps";
+        const k = document.getElementById("inKey").value.trim();
+        const p = document.getElementById("inPin").value.trim() || "1234";
+
+        let feedUrl = `${base}?biz=${encodeURIComponent(b)}&color=${encodeURIComponent(c)}&google=${encodeURIComponent(g)}`;
+        if (k) feedUrl += `&key=${encodeURIComponent(k)}`;
+        const dashUrl = `${base}?dashboard=1&biz=${encodeURIComponent(b)}&color=${encodeURIComponent(c)}&google=${encodeURIComponent(g)}&pin=${encodeURIComponent(p)}`;
+
+        document.getElementById("outUrl").value = feedUrl;
+        document.getElementById("outDashUrl").value = dashUrl;
+        document.getElementById("adminQrTitle").textContent = `${b} — Scan to Review`;
+        document.getElementById("adminQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(feedUrl)}`;
+        document.getElementById("genResult").style.display = "block";
+      });
+
+      document.getElementById("copyFeedBtn").addEventListener("click", () => {
+        navigator.clipboard.writeText(document.getElementById("outUrl").value);
+        document.getElementById("copyFeedBtn").textContent = "Copied!";
+        setTimeout(() => document.getElementById("copyFeedBtn").textContent = "Copy Feedback Link", 1500);
+      });
+      document.getElementById("copyDashBtn").addEventListener("click", () => {
+        navigator.clipboard.writeText(document.getElementById("outDashUrl").value);
+        document.getElementById("copyDashBtn").textContent = "Copied!";
+        setTimeout(() => document.getElementById("copyDashBtn").textContent = "Copy Dashboard Link", 1500);
+      });
+
+    } else if (isDashboard) {
+      document.getElementById("viewDashboard").style.display = "block";
+      document.getElementById("pinBizName").textContent = `${biz} — Portal`;
+      document.getElementById("dashBizTitle").textContent = biz;
+      document.getElementById("qrCardBiz").textContent = biz;
+
+      const feedUrl = `${base}?biz=${encodeURIComponent(biz)}&color=${encodeURIComponent(color || "2563eb")}&google=${encodeURIComponent(googleUrl)}`;
+      document.getElementById("dashOpenLive").href = feedUrl;
+      document.getElementById("dashQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(feedUrl)}`;
+
+      function renderDashboard() {
+        const d = getData();
+        document.getElementById("statVisits").textContent = d.visits;
+        document.getElementById("statPos").textContent = d.pos;
+        document.getElementById("statNeg").textContent = d.neg;
+
+        const list = document.getElementById("inboxList");
+        if (!d.inbox.length) {
+          list.innerHTML = '<p class="muted">No private alerts yet. Test a 1–3 star rating on your live page to see it appear here.</p>';
+        } else {
+          list.innerHTML = d.inbox.map((item, idx) => `
+            <div class="inbox-item ${item.resolved ? 'resolved' : ''}">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <strong>${item.name} (${item.contact})</strong>
+                <span style="font-size:12px; color:var(--muted);">${item.date}</span>
+              </div>
+              <p style="font-size:14px; margin-bottom:8px;">${item.msg}</p>
+              <button class="btn btn-outline btn-sm" onclick="toggleResolve(${idx})">${item.resolved ? 'Resolved ✓' : 'Mark as Resolved'}</button>
+            </div>
+          `).join("");
+        }
+      }
+
+      window.toggleResolve = function(idx) {
+        const d = getData();
+        if (d.inbox[idx]) {
+          d.inbox[idx].resolved = !d.inbox[idx].resolved;
+          saveData(d);
+          renderDashboard();
+        }
+      };
+
+      document.getElementById("pinBtn").addEventListener("click", () => {
+        if (document.getElementById("pinInput").value.trim() === pinCode) {
+          document.getElementById("pinGate").style.display = "none";
+          document.getElementById("dashMain").style.display = "block";
+          renderDashboard();
+        } else {
+          document.getElementById("pinErr").style.display = "block";
+        }
+      });
+
+      document.getElementById("btnSendWA").addEventListener("click", () => {
+        const name = document.getElementById("sendCustName").value.trim() || "there";
+        const phone = document.getElementById("sendCustPhone").value.replace(/[^0-9]/g, "");
+        const msg = `Hi ${name}, thanks for choosing ${biz}! Could you spare 20 seconds to share your feedback here? ${feedUrl}`;
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+      });
+
+      document.getElementById("btnSendSMS").addEventListener("click", () => {
+        const name = document.getElementById("sendCustName").value.trim() || "there";
+        const phone = document.getElementById("sendCustPhone").value.replace(/[^0-9+]/g, "");
+        const msg = `Hi ${name}, thanks for choosing ${biz}! Could you spare 20 seconds to share your feedback here? ${feedUrl}`;
+        window.open(`sms:${phone}?body=${encodeURIComponent(msg)}`, "_blank");
+      });
+
+    } else if (isDemo || bizParam) {
+      document.getElementById("viewFeedback").style.display = "flex";
+      document.getElementById("bizTitle").textContent = biz;
+      document.title = `${biz} — Feedback`;
+
+      // Track visit
+      const dInit = getData();
+      dInit.visits += 1;
+      saveData(dInit);
+
+      const stars = document.querySelectorAll(".star");
+      const posFlow = document.getElementById("positiveFlow");
+      const negFlow = document.getElementById("negativeFlow");
+      const thankFlow = document.getElementById("thankYouFlow");
+
+      stars.forEach(star => {
+        star.addEventListener("click", () => {
+          const val = parseInt(star.dataset.val, 10);
+          stars.forEach(s => s.classList.toggle("active", parseInt(s.dataset.val, 10) <= val));
+          thankFlow.classList.remove("show");
+          if (val >= 4) {
+            posFlow.classList.add("show");
+            negFlow.classList.remove("show");
+            updateReviewText();
+          } else {
+            negFlow.classList.add("show");
+            posFlow.classList.remove("show");
+          }
+        });
+      });
+
+      const selectedTags = new Set();
+      document.querySelectorAll(".tag").forEach(tag => {
+        tag.addEventListener("click", () => {
+          tag.classList.toggle("selected");
+          const txt = tag.textContent;
+          if (selectedTags.has(txt)) selectedTags.delete(txt);
+          else selectedTags.add(txt);
+          updateReviewText();
+        });
+      });
+
+      function updateReviewText() {
+        const list = Array.from(selectedTags);
+        const box = document.getElementById("reviewText");
+        if (list.length === 0) {
+          box.value = `Had a great experience with ${biz}! Highly recommend their team.`;
+        } else {
+          box.value = `Had a great experience with ${biz}! Really appreciated the ${list.join(", ").toLowerCase()}. Highly recommend!`;
+        }
+      }
+
+      document.getElementById("copyGoogleBtn").addEventListener("click", () => {
+        const d = getData();
+        d.pos += 1;
+        saveData(d);
+        const text = document.getElementById("reviewText").value;
+        navigator.clipboard.writeText(text).catch(() => {});
+        const btn = document.getElementById("copyGoogleBtn");
+        btn.textContent = "Copied! Opening Google...";
+        setTimeout(() => {
+          window.open(googleUrl, "_blank");
+          btn.textContent = "Copy & Open Google Review";
+        }, 700);
+      });
+
+      document.getElementById("privateForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("custName").value.trim();
+        const contact = document.getElementById("custContact").value.trim();
+        const msg = document.getElementById("custMsg").value.trim();
+
+        const d = getData();
+        d.neg += 1;
+        d.inbox.unshift({ name, contact, msg, date: new Date().toLocaleDateString(), resolved: false });
+        saveData(d);
+
+        if (web3Key) {
+          try {
+            await fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                access_key: web3Key,
+                subject: `Private Manager Alert — ${biz}`,
+                from_name: name,
+                message: `Contact: ${contact}\n\nFeedback:\n${msg}`
+              })
+            });
+          } catch {}
+        }
+
+        negFlow.classList.remove("show");
+        document.getElementById("starContainer").style.display = "none";
+        thankFlow.classList.add("show");
+      });
+
+    } else {
+      document.getElementById("viewLanding").style.display = "block";
+      document.getElementById("leadForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("leadForm").style.display = "none";
+        document.getElementById("leadMsg").style.display = "block";
+      });
+    }
+  </script>
+</body>
+</html>
